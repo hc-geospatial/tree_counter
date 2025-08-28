@@ -1,0 +1,62 @@
+print("Welcome to the Tree Planting Tracker! Let's track your tree planting progress.")
+print("How many trees do you want to plant?")
+
+def get_goal():
+  while True:
+    try:
+      plant_goal = int(input('>'))
+      if plant_goal <= 0:
+        print("Please enter a positive number!")
+      else:
+        return plant_goal
+    except:
+      print("Please enter a valid number!")
+
+goal = get_goal()
+database = []
+
+def collect_entries():
+    
+  while True:
+    print("Please enter your planting location and number of trees planted in the following format: location number.")
+    print("When finished, type 'done'")
+
+    entry = input('> ')
+    if entry.lower() == 'done':
+      break
+    else:
+      entry = entry.split()
+      if len(entry) != 2:
+        print("Invalid format. Please enter in the format: location number")
+        continue
+      location = entry[0].title()
+      try:
+        trees = int(entry[1])
+        database.append((location, trees))
+      except:
+        print("please enter a valid number of trees.")
+
+collect_entries()
+
+
+def summarize(goal, data):
+  total_trees = sum([entry[1] for entry in data])
+  progress = round(((total_trees / goal)) * 100)
+
+  print('\n --- Summary Report ---')
+  print("Goal: ", goal)
+  print("Entries recorded: ", len(data))
+  print("Raw data: ", data)
+  print("Total trees planted: ", total_trees)
+  print(str(progress) + '% of your goal reached.')
+  
+  if total_trees == goal:
+    print('Congratulations, you have met your planting goal.')
+  elif total_trees > goal:
+    print('You have exceeded your planting goal!')
+  else:
+    print("You have not yet met your planting goal.")
+  print("\nThank you for using the Tree Planting Tracker")
+  
+
+summarize(goal, database)
